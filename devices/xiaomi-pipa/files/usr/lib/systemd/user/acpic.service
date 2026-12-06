@@ -1,0 +1,12 @@
+[Unit]
+Description=ACPIC Python Script
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/acpic.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
