@@ -38,6 +38,7 @@ systemctl enable hexagonrpcd-sdsp.service iio-sensor-proxy.service
 systemctl enable restart-iio-sensor.service
 systemctl enable swclock-offset-boot.service swclock-offset-shutdown.service
 systemctl enable dhcpd.service
+systemctl --global enable gnome-sensor-sleep-watcher.service acpic.service
 
 # Kernel
 
