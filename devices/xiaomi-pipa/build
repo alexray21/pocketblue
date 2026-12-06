@@ -7,6 +7,13 @@ set -uexo pipefail
 cp -arfT files/etc /etc
 cp -arfT files/usr /usr
 
+chmod +x /usr/bin/acpic.py \
+         /usr/bin/clamp-gnome.sh \
+         /usr/bin/gnome-sensor-sleep-watcher.sh \
+         /usr/bin/screen-blank.sh \
+         /usr/bin/swclock-offset-boot \
+         /usr/bin/swclock-offset-shutdown
+
 # Packages
 
 dnf -y install fex-emu fex-emu-thunks fex-emu-filesystem fex-emu-utils erofs-fuse --setopt=install_weak_deps=False
