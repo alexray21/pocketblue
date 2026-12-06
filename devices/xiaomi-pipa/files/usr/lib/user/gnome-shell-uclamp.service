@@ -4,7 +4,7 @@ After=gnome-session.target
 
 [Service]
 Type=forking
-ExecStart=/bin/bash %h/.local/bin/clamp-gnome.sh
+ExecStart=/bin/bash/ /usr/bin/clamp-gnome.sh
 Restart=on-failure
 
 [Install]
