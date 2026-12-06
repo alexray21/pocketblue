@@ -1,8 +1,9 @@
 #!/bin/bash
 
 DISPLAY_STATUS=$(< /sys/class/drm/card0/card0-DSI-1/dpms)
-LOCK_STATUS=$(loginctl show-session $(loginctl | grep seat0  | awk '{print $1}') -p LockedHint)
-if [ $LOCK_STATUS == "LockedHint=no" ]; then
+SESSION_ID=$(loginctl show-user "$USER" --property=Display --value 2>/dev/null)
+LOCK_STATUS=$(loginctl show-session "$SESSION_ID" -p LockedHint --value 2>/dev/null)
+if [ $LOCK_STATUS == "no" ]; then
 	loginctl lock-session
 else
 	if [ $DISPLAY_STATUS = "On" ]; then
