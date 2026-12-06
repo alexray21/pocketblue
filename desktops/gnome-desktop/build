@@ -2,7 +2,7 @@
 
 set -uexo pipefail
 
-systemctl --global enable gnome-sensor-sleep-watcher.service
+systemctl --global enable gnome-sensor-sleep-watcher.service acpic.service
 
 dnf -y remove \
     firefox \
