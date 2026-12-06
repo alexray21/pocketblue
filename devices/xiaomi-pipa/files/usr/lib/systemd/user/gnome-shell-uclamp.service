@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply uclampset to gnome-shell
+After=gnome-session.target
+
+[Service]
+Type=forking
+ExecStart=/bin/bash/ /usr/bin/clamp-gnome.sh
+Restart=on-failure
+
+[Install]
+WantedBy=gnome-session.target
